@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ice-Pix Productions — Tools Built for the Edge of the World</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0f1a;--bg2:#0f1623;--teal:#00e5c8;--white:#fff;--muted:#8a9ab5;--card:#131e2e;--border:#1e2d42}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;background:rgba(10,15,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;font-size:1rem;color:var(--white)}
+.logo-icon{width:32px;height:32px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0f1a;font-size:.8rem}
+.accent{color:var(--teal)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+nav ul a:hover{color:var(--white)}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;background:radial-gradient(ellipse at 60% 20%,rgba(0,229,200,.08),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(0,100,200,.06),transparent 50%),var(--bg)}
+.badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:999px;padding:.3rem 1rem;font-size:.75rem;letter-spacing:.1em;color:var(--muted);margin-bottom:2rem}
+.badge::before,.section-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;max-width:800px}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--teal);color:#0a0f1a;padding:.8rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{border:1px solid var(--border);color:var(--white);padding:.8rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:border-color .2s}
+.btn-secondary:hover{border-color:var(--teal)}
+#projects{background:var(--bg2);padding:6rem 2rem;text-align:center}
+.section-badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:999px;padding:.3rem 1rem;font-size:.75rem;letter-spacing:.1em;color:var(--muted);margin-bottom:1.5rem}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:1rem}
+.section-sub{color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto 3rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:left;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card-tag{font-size:.7rem;letter-spacing:.12em;color:var(--teal);font-weight:700;margin-bottom:.8rem}
+.card h3{font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem;line-height:1.5;flex:1}
+.card-link{color:var(--teal);font-size:.9rem;font-weight:600;margin-top:auto}
+.card-status{display:inline-block;font-size:.7rem;padding:.2rem .6rem;border-radius:999px;margin-bottom:.8rem;font-weight:600}
+.status-live{background:rgba(0,229,200,.15);color:var(--teal);border:1px solid rgba(0,229,200,.3)}
+.status-down{background:rgba(255,180,0,.12);color:#ffb400;border:1px solid rgba(255,180,0,.3)}
+.status-soon{background:rgba(138,154,181,.1);color:var(--muted);border:1px solid var(--border)}
+#contact{background:var(--bg);padding:6rem 2rem;text-align:center}
+.contact-inner{max-width:560px;margin:0 auto}
+.email-btn{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);border-radius:999px;padding:.8rem 1.8rem;color:var(--white);text-decoration:none;font-size:1rem;margin-top:2rem;transition:border-color .2s}
+.email-btn:hover{border-color:var(--teal);color:var(--teal)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--teal)}
+@media(max-width:600px){nav ul{gap:1rem}.btn-group{flex-direction:column;align-items:center}footer{flex-direction:column;gap:.5rem;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo">
+    <div class="logo-icon">IP</div>
+    <span>Ice-Pix <span class="accent">Productions</span></span>
+  </a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="https://ep.arcticnick.com/" target="_blank">Earth Pulse</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="badge">ARCTICNICK.COM</div>
+  <h1>Tools Built for the <span class="accent">Edge of the World</span></h1>
+  <p class="hero-sub">Ice-Pix Productions builds software for extreme environments &mdash; resilient tools for monitoring, exploration, and work at the edge, where conditions are unforgiving and accuracy matters most.</p>
+  <div class="btn-group">
+    <a href="https://ep.arcticnick.com/" target="_blank" class="btn-primary">Launch Earth Pulse &rarr;</a>
+    <a href="#projects" class="btn-secondary">View Projects</a>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-badge">PROJECTS</div>
+  <h2>What we build</h2>
+  <p class="section-sub">Purpose-built software for places and problems most tools were never designed for.</p>
+  <div class="projects-grid">
+
+    <a href="https://ep.arcticnick.com/" target="_blank" class="card">
+      <div class="card-tag">FLAGSHIP &bull; MONITORING</div>
+      <span class="card-status status-live">&#9679; Live</span>
+      <h3>Earth Pulse</h3>
+      <p>Global environmental monitoring platform featuring an interactive world map with live data layers &mdash; magnetosphere, space weather, seismic activity, air quality, and health indicators in real time.</p>
+      <span class="card-link">Launch Earth Pulse &rarr;</span>
+    </a>
+
+    <a href="https://arcticnick.github.io/clearnear/" target="_blank" class="card">
+      <div class="card-tag">TOOL &bull; VISION</div>
+      <span class="card-status status-live">&#9679; Live</span>
+      <h3>ClearNear &mdash; Refocus</h3>
+      <p>A near-focus calibrator for presbyopia comfort. Calibrate your screen distance and font size for effortless, comfortable reading at any distance &mdash; no glasses required.</p>
+      <span class="card-link">Open Refocus &rarr;</span>
+    </a>
+
+    <a href="https://arcticnick.github.io/integrity-intake/" target="_blank" class="card">
+      <div class="card-tag">PLATFORM &bull; COMPLIANCE</div>
+      <span class="card-status status-live">&#9679; Live</span>
+      <h3>Integrity Intake</h3>
+      <p>AI-assisted corruption and misconduct reporting system. A secure, encrypted channel for whistleblowers &mdash; reports are screened by AI and routed to authorised reviewers under strict data protection frameworks.</p>
+      <span class="card-link">Open Integrity Intake &rarr;</span>
+    </a>
+
+    <div class="card" style="border-style:dashed;cursor:default;opacity:.7">
+      <div class="card-tag">COMING SOON</div>
+      <span class="card-status status-soon">In Development</span>
+      <h3>IPP Transitions</h3>
+      <p>Ice-Pix Productions AI-powered photo and video panorama transitions &mdash; cinematic image morphing tools built for extreme environment photography and videography.</p>
+      <span class="card-link" style="color:var(--muted)">Coming soon</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-badge">CONTACT</div>
+    <h2>Get in touch</h2>
+    <p style="color:var(--muted);margin-top:1rem">Questions, collaborations, or field-tested ideas for the edge of the world &mdash; the inbox is open.</p>
+    <a href="mailto:hello@arcticnick.com" class="email-btn">&#9993;&nbsp; hello@arcticnick.com</a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Ice-Pix Productions. All rights reserved.</span>
+  <div style="display:flex;gap:1.5rem">
+    <a href="https://ep.arcticnick.com/" target="_blank">Earth Pulse &rarr;</a>
+    <a href="https://arcticnick.github.io/clearnear/" target="_blank">Refocus &rarr;</a>
+    <a href="https://arcticnick.github.io/integrity-intake/" target="_blank">Integrity Intake &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
